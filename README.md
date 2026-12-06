@@ -1,5 +1,6 @@
 # Healthcare ELT Pipeline
 
+Full write-up: [Healthcare ELT Pipeline](https://junaydelahi.dev/projects/healthcare-elt.html), part of [Junayd Elahi's portfolio](https://junaydelahi.dev/).
 
 (Live warehouse decommissioned after the free trial. Clone and point profiles.yml at your own Snowflake to run.)
 
