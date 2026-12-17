@@ -1,15 +1,12 @@
-# Healthcare ELT Pipeline
+# Healthcare ELT with Snowflake, dbt and Airflow
 
-Full write-up: [Healthcare ELT Pipeline](https://junaydelahi.dev/projects/healthcare-elt.html), part of [Junayd Elahi's portfolio](https://junaydelahi.dev/).
+I built a healthcare data pipeline with [Synthea](https://synthetichealth.github.io/synthea/) synthetic patient records. Python loads the source files into Snowflake, dbt models encounters and medications in a star schema, and [Airflow](airflow/dags/dbt_pipeline.py) schedules the work in Docker.
 
-(Live warehouse decommissioned after the free trial. Clone and point profiles.yml at your own Snowflake to run.)
+**One join turned 78,009 medication records into 85,337 rows.** I traced the 7,328 extra rows to 13 medication codes that each had two descriptions, corrected the dimension and added a uniqueness test. The [CI workflow](.github/workflows/dbt_ci.yml) runs a dbt build with 39 data quality tests.
 
+[How I found and fixed the duplicate rows](https://junaydelahi.dev/projects/healthcare-elt.html#bug) · [Junayd Elahi's portfolio](https://junaydelahi.dev/)
 
-An end-to-end ELT pipeline built on [Synthea](https://synthetichealth.github.io/synthea/) synthetic patient data, modelling clinical encounters and medications into a dimensional warehouse with automated data quality testing, CI, and scheduled orchestration.
-
-**Stack:** Snowflake · dbt · Airflow · Docker · GitHub Actions · Python
-
----
+The original Snowflake trial has ended. Running the full pipeline requires your own Snowflake account.
 
 ## Architecture
 
